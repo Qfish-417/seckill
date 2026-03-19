@@ -1,0 +1,31 @@
+# Go 编译输出
+*.exe
+*.dll
+*.so
+bin/
+build/
+
+# Go 依赖
+vendor/
+
+# 敏感配置
+*.env
+.env.local
+config/local.yaml
+
+# 密钥
+*.pem
+*.key
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 日志
+*.log
+logs/
+
+# 系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package seckill.v1;
+
+option go_package = "seckill/gen/seckillv1";
+
+service SeckillService {
+  rpc Seckill(SeckillRequest) returns (SeckillReply);
+}
+
+message SeckillRequest {
+  string request_id = 1;
+  string user_id = 2;
+  string event_id = 3;
+  string item_id = 4;
+  int32 quantity = 5;
+  int64 timestamp = 6;
+  string signature = 7;
+}
+
+message SeckillReply {
+  bool success = 1;
+  string message = 2;
+}

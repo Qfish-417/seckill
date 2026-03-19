@@ -1,0 +1,54 @@
+server:
+  port: 50051
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+  pool_size: 100
+  min_idle_conns: 10
+  max_retries: 3
+  dial_timeout: "5s"
+  read_timeout: "3s"
+  write_timeout: "3s"
+kafka:
+  brokers:
+    - "localhost:9092"
+    - "localhost:9093" # 支持集群，可配多个
+  version: "2.8.0"     # ⚠️ 重要：必须与你实际的 Kafka 服务端版本一致或更低
+
+  # 生产者配置 (Producer)
+  producer:
+    topic: "seckill_order_topic"  # ⭐ 添加这行
+    required_acks: 1       # 0:不等待, 1:Leader确认, -1:所有副本确认 (最安全)
+    timeout: 5s            # 请求超时
+    max_retries: 3         # 失败重试次数
+    batch_size: 100        # 批量发送大小 (条数)
+    flush_frequency: 1s    # 刷新频率 (时间)
+    channel_buffer_size: 256 # 异步发送通道缓冲大小
+
+  # 消费者配置 (Consumer)
+  consumer:
+    group_id: "seckill-service-group" # 消费者组ID
+    session_timeout: 10s
+    heartbeat_interval: 3s
+    max_processing_time: 100ms        # 单次拉取消息的最大处理时间
+    initial_offset: "newest"          # "newest" 或 "oldest"
+    isolation_level: "read_uncommitted" # "read_uncommitted" 或 "read_committed"
+
+mysql:
+  host: "127.0.0.1"
+  port: 3306
+  user: "root"
+  password: ""
+  database: "seckill"
+  charset: "utf8mb4"
+  parse_time: true
+  loc: "Local"
+  max_open_conns: 50
+  max_idle_conns: 10
+  conn_max_lifetime: 30m
+  conn_max_idle_time: 10m
+etcd:
+  endpoints:
+    - "127.0.0.1:2379"
+  root_path: "seckill/config"
